@@ -451,7 +451,7 @@ video.clip.in{opacity:1}
   song.load();
 
   function startSound(){
-    if (!haveSong) return;
+    if (!song.src) return;
     song.volume = 0;
     var p = song.play();
     if (p && p.catch) p.catch(function(){});
