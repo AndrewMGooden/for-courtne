@@ -246,7 +246,7 @@ video.clip.in{opacity:1}
   <!-- 3 ——— her smile -->
   <section class="scene" id="s-smile" data-step="2">
     <div class="inner">
-      <img class="photo" data-src="media/smile-1.jpg" alt="Courtne smiling">
+      <img class="photo" data-src="smile-1.jpg" alt="Courtne smiling">
       <h2>That smile</h2>
       <p class="said">I have seen it a thousand times and it still stops me where I stand. You smile and something in my chest gives way. You are the most beautiful woman I have ever laid eyes on &mdash; and somehow I get to wake up next to you.</p>
       <button class="go" data-go>Keep going<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -257,8 +257,8 @@ video.clip.in{opacity:1}
   <section class="scene" id="s-room" data-step="3">
     <div class="inner">
       <div class="pair">
-        <img class="photo" data-src="media/light-1.jpg" alt="Courtne in the sun">
-        <img class="photo" data-src="media/smile-2.jpg" alt="Courtne laughing">
+        <img class="photo" data-src="light-1.jpg" alt="Courtne in the sun">
+        <img class="photo" data-src="smile-2.jpg" alt="Courtne laughing">
       </div>
       <h2>You walk in and the room changes</h2>
       <p class="said">The light follows you. Everybody feels it the second you walk in &mdash; the room softens, the noise turns warm, people lean towards you. And I just stand there quietly amazed that out of everyone in this whole world, you chose me.</p>
@@ -269,7 +269,7 @@ video.clip.in{opacity:1}
   <!-- 5 ——— the good in people -->
   <section class="scene" id="s-good" data-step="4">
     <div class="inner">
-      <img class="photo" data-src="media/soft-1.jpg" alt="Courtne">
+      <img class="photo" data-src="soft-1.jpg" alt="Courtne">
       <h2>You look for the good in people</h2>
       <p class="said">Even the ones who make it hard. Even when nobody on earth would blame you for walking away. <strong>You keep looking anyway.</strong> You have the kindest heart I have ever known, and loving you has made me a better man than the one you met.</p>
       <button class="go" data-go>Keep going<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -280,8 +280,8 @@ video.clip.in{opacity:1}
   <section class="scene" id="s-us" data-step="5">
     <div class="inner">
       <div class="pair">
-        <img class="photo" data-src="media/us-1.jpg" alt="Andrew and Courtne">
-        <img class="photo" data-src="media/us-2.jpg" alt="Andrew and Courtne">
+        <img class="photo" data-src="us-1.jpg" alt="Andrew and Courtne">
+        <img class="photo" data-src="us-2.jpg" alt="Andrew and Courtne">
       </div>
       <h2>15 October 2025</h2>
       <p class="said">The day you became my wife. I would marry you again tomorrow, and the day after that, and every day for the rest of my life. Forever is not long enough with you. I'll take it anyway.</p>
@@ -292,7 +292,7 @@ video.clip.in{opacity:1}
   <!-- 7 ——— the clip -->
   <section class="scene" id="s-clip" data-step="6">
     <div class="inner">
-      <video class="clip" data-src="media/clip.mp4" muted loop playsinline preload="none"></video>
+      <video class="clip" data-src="clip.mp4" muted loop playsinline preload="none"></video>
       <h2>And this</h2>
       <p class="said">Three seconds of you in the passenger seat, being nobody but yourself. I could watch you be ordinary for the rest of my life and count it a privilege.</p>
       <button class="go" data-go>Keep going<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -316,7 +316,7 @@ video.clip.in{opacity:1}
   <!-- 9 ——— daylight -->
   <section class="scene" id="finale" data-step="8">
     <div class="inner">
-      <img class="photo" data-src="media/smile-4.jpg" alt="Courtne">
+      <img class="photo" data-src="smile-4.jpg" alt="Courtne">
       <h1>Happy birthday,<br>Sunshine</h1>
       <div class="hr"></div>
       <div class="stamp">13 December &nbsp;·&nbsp; Andrew</div>
@@ -439,12 +439,12 @@ video.clip.in{opacity:1}
     }
   });
 
-  /* ——— music: only appears if media/song.mp3 is actually there ——— */
+  /* ——— music: only appears if song.mp3 is actually there ——— */
   var song = document.getElementById("song");
   var soundBtn = document.getElementById("sound");
   var haveSong = false;
 
-  song.src = "media/song.mp3";
+  song.src = "song.mp3";
   song.addEventListener("loadedmetadata", function(){ haveSong = true; });
   song.addEventListener("canplay", function(){ haveSong = true; });
   song.addEventListener("error", function(){ haveSong = false; });
