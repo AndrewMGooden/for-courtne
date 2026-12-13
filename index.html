@@ -148,10 +148,93 @@ video.clip{display:block;width:100%;border-radius:1px}
 .dot.done{background:rgba(255,198,120,.85)}
 .dot.now{transform:scale(1.7);background:rgba(255,214,150,1)}
 
+
+/* ——— the gift ——— */
+#gift{position:relative;width:min(62vw,230px);margin-top:clamp(10px,3vh,28px);
+  filter:drop-shadow(0 26px 40px rgba(0,0,0,.65));
+  animation:rock 3s ease-in-out infinite;transform-origin:50% 100%}
+#gift.opened{animation:none}
+@keyframes rock{0%,58%,100%{transform:rotate(0) scale(1)}
+  66%{transform:rotate(-5deg) scale(1.04)}74%{transform:rotate(5deg) scale(1.04)}
+  82%{transform:rotate(-2deg) scale(1.02)}}
+#gift svg{display:block;width:100%;overflow:visible}
+#lid{transition:transform 1.15s cubic-bezier(.3,-0.4,.3,1.4),opacity .9s ease .5s}
+#gift.opened #lid{transform:translateY(-230px) rotate(-26deg);opacity:0}
+#bow{transition:transform .9s cubic-bezier(.3,-0.4,.3,1.4),opacity .6s ease .35s}
+#gift.opened #bow{transform:translate(18px,-210px) rotate(40deg);opacity:0}
+#burst{position:absolute;left:50%;top:40%;width:26px;height:26px;margin:-13px 0 0 -13px;
+  border-radius:50%;background:radial-gradient(circle,#fff3dc 0%,rgba(255,206,138,.85) 32%,rgba(255,180,90,0) 70%);
+  opacity:0;pointer-events:none}
+#gift.opened #burst{animation:burst 1.5s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes burst{0%{opacity:0;transform:scale(.3)}22%{opacity:1}100%{opacity:0;transform:scale(26)}}
+
+#confetti{position:fixed;inset:0;z-index:2;pointer-events:none}
+
+/* ——— slow drift on the photographs ——— */
+.frame.in img{animation:kenburns 16s ease-out forwards}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.07)}}
+.wall .frame.in img{animation:none}
+
+/* ——— the candle ——— */
+#cake{width:min(58vw,210px);margin:4px auto 0}
+#cake svg{display:block;width:100%;overflow:visible}
+#flame{transform-origin:50% 100%;animation:flicker 1.6s ease-in-out infinite}
+@keyframes flicker{0%,100%{transform:scale(1) rotate(-1.5deg)}
+  35%{transform:scale(1.11,.94) rotate(2deg)}70%{transform:scale(.95,1.08) rotate(-2deg)}}
+#glow{animation:glowpulse 1.6s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes glowpulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.95;transform:scale(1.2)}}
+#cake.out #flame,#cake.out #glow{opacity:0;transform:scale(.2) translateY(-6px);
+  transition:opacity .5s ease,transform .5s ease}
+#smoke{opacity:0}
+#cake.out #smoke{animation:smoke 2.6s ease-out forwards}
+@keyframes smoke{0%{opacity:0;transform:translateY(0) scale(.7)}
+  25%{opacity:.5}100%{opacity:0;transform:translateY(-46px) scale(1.5)}}
+.tapme{font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);
+  animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+
+
+/* ——— the coupon ——— */
+#coupon{position:relative;width:min(86vw,340px);aspect-ratio:1.62;margin:2px auto 0;
+  border-radius:9px;overflow:hidden;cursor:pointer;
+  background:linear-gradient(152deg,#fdf1dc 0%,#f6e2bf 46%,#efd3a3 100%);
+  color:#4a2510;
+  box-shadow:0 26px 50px -20px rgba(0,0,0,.75),0 0 0 1px rgba(255,236,200,.28);
+  transform:rotate(-2.2deg) translateY(18px) scale(.96);opacity:0;
+  transition:opacity 1s ease,transform 1.2s cubic-bezier(.16,1,.3,1)}
+#coupon.in{opacity:1;transform:rotate(-2.2deg)}
+#coupon::before{content:"";position:absolute;inset:9px;border:1px dashed rgba(122,69,27,.42);
+  border-radius:5px;pointer-events:none}
+#coupon::after{content:"";position:absolute;top:-60%;left:-35%;width:34%;height:220%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.72),transparent);
+  transform:rotate(18deg);animation:sweep 4.4s ease-in-out 1.2s infinite}
+@keyframes sweep{0%{left:-40%}55%{left:118%}100%{left:118%}}
+.notch{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--bg);
+  top:50%;margin-top:-13px;transition:background 1.5s ease}
+.notch.l{left:-13px}.notch.r{right:-13px}
+.cp-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:7px;padding:34px 30px 28px;text-align:center}
+.cp-top{font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:rgba(74,37,16,.62)}
+.cp-big{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:clamp(21px,6.1vw,27px);
+  line-height:1.08;letter-spacing:-.02em}
+.cp-body{font-size:clamp(11.5px,3.1vw,13px);line-height:1.5;color:rgba(74,37,16,.84);max-width:30ch}
+.cp-sign{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:15px;color:rgba(74,37,16,.78)}
+#stamp{position:absolute;right:12px;bottom:10px;padding:5px 11px;border:2.4px solid #a8332f;
+  color:#a8332f;border-radius:4px;font-size:12.5px;font-weight:500;letter-spacing:.17em;
+  text-transform:uppercase;transform:rotate(-15deg) scale(2.6);opacity:0;pointer-events:none}
+#coupon.stamped #stamp{animation:stamp .5s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes stamp{0%{opacity:0;transform:rotate(-15deg) scale(2.6)}
+  60%{opacity:.95;transform:rotate(-15deg) scale(.92)}
+  100%{opacity:.92;transform:rotate(-15deg) scale(1)}}
+#coupon.stamped{animation:thump .34s ease-out}
+@keyframes thump{0%,100%{transform:rotate(-2.2deg)}38%{transform:rotate(-2.2deg) scale(.975)}}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.001s!important}
   .line,.frame,.ps{opacity:1!important;transform:none!important}
   .stack .a{transform:rotate(-4deg)!important}.stack .b{transform:rotate(4.5deg)!important}
+  #gift{animation:none}.frame.in img{animation:none}#flame,#glow{animation:none}
+  #coupon{opacity:1!important;transform:rotate(-2.2deg)!important}#coupon::after{animation:none}
 }
 @media (max-height:620px){
   .solo{max-height:38vh}.tall{max-height:36vh}.stack{height:38vh}
@@ -163,6 +246,7 @@ video.clip{display:block;width:100%;border-radius:1px}
 <body>
 
 <div id="sky"><div id="sun"></div><div id="vig"></div><div id="grain"></div></div>
+<canvas id="confetti"></canvas>
 <div id="dots"></div>
 
 <button id="sound" aria-label="Music on or off">
@@ -177,19 +261,31 @@ video.clip{display:block;width:100%;border-radius:1px}
     <div class="inner">
       <div class="kickerless">13 December</div>
       <h1>Sunshine</h1>
-      <div class="lamp">
-        <svg width="104" height="104" viewBox="0 0 112 112" aria-hidden="true">
-          <circle class="halo" cx="56" cy="56" r="40" fill="url(#g1)"/>
-          <circle cx="56" cy="56" r="7" fill="#ffd79a"/>
-          <circle cx="56" cy="56" r="13" fill="none" stroke="rgba(255,215,154,.3)" stroke-width="1"/>
-          <defs><radialGradient id="g1">
-            <stop offset="0%" stop-color="rgba(255,196,118,.55)"/>
-            <stop offset="60%" stop-color="rgba(255,170,90,.12)"/>
-            <stop offset="100%" stop-color="rgba(255,170,90,0)"/>
-          </radialGradient></defs>
+      <div id="gift">
+        <div id="burst"></div>
+        <svg viewBox="0 0 200 186" aria-hidden="true">
+          <defs>
+            <linearGradient id="gb" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#8e3340"/><stop offset="1" stop-color="#541b26"/></linearGradient>
+            <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#a94150"/><stop offset="1" stop-color="#6b2330"/></linearGradient>
+            <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f6d79a"/><stop offset="1" stop-color="#d29a4c"/></linearGradient>
+          </defs>
+          <rect x="26" y="66" width="148" height="112" rx="5" fill="url(#gb)"/>
+          <rect x="88" y="66" width="24" height="112" fill="url(#gr)" opacity=".92"/>
+          <g id="lid">
+            <rect x="16" y="44" width="168" height="30" rx="6" fill="url(#gl)"/>
+            <rect x="88" y="44" width="24" height="30" fill="url(#gr)" opacity=".92"/>
+          </g>
+          <g id="bow">
+            <path d="M100 46c-16-6-34-16-30-28 3-9 16-7 22 2 4 6 7 16 8 26z" fill="url(#gr)"/>
+            <path d="M100 46c16-6 34-16 30-28-3-9-16-7-22 2-4 6-7 16-8 26z" fill="url(#gr)"/>
+            <circle cx="100" cy="46" r="8" fill="#f3d294"/>
+          </g>
         </svg>
       </div>
-      <button class="go big ready" data-go>Turn on the light
+      <button class="go big ready" id="openBtn">Open it
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
   </section>
@@ -301,6 +397,51 @@ video.clip{display:block;width:100%;border-radius:1px}
     </div>
   </section>
 
+  <section class="scene" id="s-coupon">
+    <div class="inner">
+      <h2>One more thing</h2>
+      <div id="coupon">
+        <span class="notch l"></span><span class="notch r"></span>
+        <div class="cp-in">
+          <div class="cp-top">No expiry &nbsp;·&nbsp; No questions</div>
+          <div class="cp-big">My card.<br>Your rules.</div>
+          <p class="cp-body">Cash this in whenever you feel like it. Take my card, go wherever you want, and spend as much as you want. I'm not asking what for.</p>
+          <div class="cp-sign">Andrew</div>
+        </div>
+        <div id="stamp">Approved</div>
+      </div>
+      <p class="said tiny tapme" id="couponhint">Tap it</p>
+      <button class="go" data-go>Keep going<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+  </section>
+
+  <section class="scene" id="s-wish">
+    <div class="inner">
+      <h2>Make a wish</h2>
+      <div id="cake">
+        <svg viewBox="0 0 200 150" aria-hidden="true">
+          <ellipse id="glow" cx="100" cy="36" rx="34" ry="30" fill="rgba(255,196,110,.33)"/>
+          <g id="smoke" opacity="0">
+            <path d="M100 30c-7-7 6-11 0-19" stroke="rgba(255,240,220,.55)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          </g>
+          <g id="flame">
+            <path d="M100 18c7 9 11 13 11 20a11 11 0 0 1-22 0c0-7 4-11 11-20z" fill="#ffd089"/>
+            <path d="M100 28c3.4 4.6 5 6.6 5 10a5 5 0 0 1-10 0c0-3.4 1.6-5.4 5-10z" fill="#fff6e2"/>
+          </g>
+          <rect x="95" y="46" width="10" height="34" rx="3" fill="#f6ead3"/>
+          <rect x="95" y="46" width="10" height="34" rx="3" fill="url(#gr2)" opacity=".5"/>
+          <defs><linearGradient id="gr2" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#e8a7a7"/><stop offset=".5" stop-color="transparent"/>
+            <stop offset="1" stop-color="#e8a7a7"/></linearGradient></defs>
+          <rect x="40" y="80" width="120" height="30" rx="7" fill="#f0dcc2"/>
+          <rect x="34" y="106" width="132" height="34" rx="8" fill="#e5c9a8"/>
+          <path d="M40 80c10 8 20 8 30 0s20-8 30 0 20 8 30 0 20-8 30 0v8H40z" fill="#f7ead6"/>
+        </svg>
+      </div>
+      <p class="said tapme" id="wishhint">Tap the candle</p>
+    </div>
+  </section>
+
   <section class="scene" id="finale">
     <div class="inner">
       <div class="frame solo"><img data-src="smile-4.jpg" alt="Courtne"></div>
@@ -308,6 +449,9 @@ video.clip{display:block;width:100%;border-radius:1px}
       <div class="hr"></div>
       <div class="stamp">13 December &nbsp;·&nbsp; Andrew</div>
       <p class="ps">I call you Sunshine because that is exactly what you are. You walked into my life and every light came on at once, and they have not gone off since. Happy birthday, my love.</p>
+      <button class="go" id="replayBtn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/></svg>
+        Watch it again</button>
     </div>
   </section>
 
@@ -329,6 +473,8 @@ video.clip{display:block;width:100%;border-radius:1px}
     {bg:"#652c1b",ink:"#fdf2e2",core:"#ca7730",glow:"rgba(255,196,118,.32)",rise:37},
     {bg:"#833d1f",ink:"#fef4e5",core:"#e28f3e",glow:"rgba(255,206,134,.38)",rise:45},
     {bg:"#a85526",ink:"#fff7ea",core:"#f5ab55",glow:"rgba(255,218,158,.45)",rise:54},
+    {bg:"#c9701f",ink:"#fff9ef",core:"#ffc071",glow:"rgba(255,222,166,.52)",rise:59},
+    {bg:"#d9842a",ink:"#fffaf2",core:"#ffcb86",glow:"rgba(255,226,176,.56)",rise:62},
     {bg:"#f3e3cd",ink:"#3a1d0c",core:"#ffd79a",glow:"rgba(255,226,170,.65)",rise:64}
   ];
   var scenes=[].slice.call(document.querySelectorAll(".scene"));
@@ -344,11 +490,12 @@ video.clip{display:block;width:100%;border-radius:1px}
   function applyLight(n){
     var L=LIGHT[Math.min(n,LIGHT.length-1)], root=document.documentElement.style;
     body.style.backgroundColor=L.bg; body.style.color=L.ink;
+    root.setProperty("--bg",L.bg);
     root.setProperty("--ink",L.ink);
     root.setProperty("--sun-core",L.core);
     root.setProperty("--sun-glow",L.glow);
-    root.setProperty("--rule", n>=10?"rgba(58,29,12,.24)":"rgba(246,236,224,.18)");
-    root.setProperty("--ink-dim", n>=10?"rgba(58,29,12,.78)":"rgba(246,236,224,.74)");
+    root.setProperty("--rule", n>=12?"rgba(58,29,12,.24)":"rgba(246,236,224,.18)");
+    root.setProperty("--ink-dim", n>=12?"rgba(58,29,12,.78)":"rgba(246,236,224,.74)");
     sun.style.transform="translateY(-"+L.rise+"vmax)";
     if(themeMeta) themeMeta.setAttribute("content",L.bg);
     dots.forEach(function(d,k){ d.className="dot"+(k<n?" done":"")+(k===n?" now":""); });
@@ -364,7 +511,7 @@ video.clip{display:block;width:100%;border-radius:1px}
   }
 
   function reveal(scene){
-    var frames=[].slice.call(scene.querySelectorAll(".frame"));
+    var frames=[].slice.call(scene.querySelectorAll(".frame,#coupon"));
     var lines=[].slice.call(scene.querySelectorAll(".line"));
     var go=scene.querySelector(".go");
     var t=240, step=frames.length>3?110:400;
@@ -377,9 +524,11 @@ video.clip{display:block;width:100%;border-radius:1px}
       t+=step;
     });
     lines.forEach(function(l){ setTimeout(function(){ l.classList.add("in"); },t); t+=reduced?60:1150; });
-    if(go) setTimeout(function(){ go.classList.add("ready"); },Math.max(t+120,850));
+    if(go) setTimeout(function(){ go.classList.add("ready"); },
+      scene.id==="finale" ? 7200 : Math.max(t+120,850));
     var ps=scene.querySelector(".ps");
     if(ps) setTimeout(function(){ ps.classList.add("in"); },reduced?200:4000);
+    if(scene.id==="finale") setTimeout(function(){ rain(4200); },900);
   }
 
   function show(n){
@@ -445,6 +594,115 @@ video.clip{display:block;width:100%;border-radius:1px}
   yesBtn.addEventListener("click",function(){
     hint.textContent="Good. Hold on to that.";
     setTimeout(function(){ show(i+1); },620);
+  });
+
+  /* ——— confetti ——— */
+  var cv=document.getElementById("confetti"), cx=cv.getContext("2d"), bits=[], raf=null;
+  var COLORS=["#ffd79a","#e8a05a","#f6e4c6","#d58b8b","#c9712f","#fff3dc"];
+  function size(){ cv.width=innerWidth*devicePixelRatio; cv.height=innerHeight*devicePixelRatio;
+    cv.style.width=innerWidth+"px"; cv.style.height=innerHeight+"px";
+    cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); }
+  size(); addEventListener("resize",size);
+
+  function spawn(n,x,y,spread,up){
+    for(var k=0;k<n;k++){
+      var a=Math.random()*Math.PI*2, sp=Math.random()*spread+2;
+      bits.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-(up||0),
+        w:4+Math.random()*6,h:6+Math.random()*9,r:Math.random()*Math.PI,
+        vr:(Math.random()-.5)*.3,c:COLORS[(Math.random()*COLORS.length)|0],life:0});
+    }
+    if(!raf) raf=requestAnimationFrame(tick);
+  }
+  function burst(){ if(reduced) return; spawn(90,innerWidth/2,innerHeight*0.42,9,3); }
+  function rain(ms){
+    if(reduced) return;
+    var end=Date.now()+ms;
+    (function drop(){
+      spawn(5,Math.random()*innerWidth,-20,1.4,-1.5);
+      if(Date.now()<end) setTimeout(drop,180);
+    })();
+  }
+  function tick(){
+    cx.clearRect(0,0,innerWidth,innerHeight);
+    for(var k=bits.length-1;k>=0;k--){
+      var b=bits[k];
+      b.vy+=0.14; b.vx*=0.995; b.x+=b.vx; b.y+=b.vy; b.r+=b.vr; b.life++;
+      if(b.y>innerHeight+40||b.life>620){ bits.splice(k,1); continue; }
+      cx.save(); cx.translate(b.x,b.y); cx.rotate(b.r);
+      cx.globalAlpha=Math.max(0,1-b.life/620);
+      cx.fillStyle=b.c; cx.fillRect(-b.w/2,-b.h/2,b.w,b.h);
+      cx.restore();
+    }
+    if(bits.length) raf=requestAnimationFrame(tick);
+    else { raf=null; cx.clearRect(0,0,innerWidth,innerHeight); }
+  }
+
+  /* ——— unwrapping the gift ——— */
+  var giftEl=document.getElementById("gift"), openBtn=document.getElementById("openBtn");
+  openBtn.addEventListener("click",function(){
+    if(busy) return;
+    openBtn.classList.remove("ready");
+    giftEl.classList.add("opened");
+    startSound();
+    setTimeout(burst,420);
+    setTimeout(function(){ show(1); }, reduced?200:1500);
+  });
+
+  /* ——— the coupon ——— */
+  var coupon=document.getElementById("coupon"), couponhint=document.getElementById("couponhint");
+  function stampIt(){
+    if(coupon.classList.contains("stamped")) return;
+    coupon.classList.add("stamped");
+    couponhint.classList.remove("tapme");
+    couponhint.textContent="Stamped. It's yours.";
+    if(!reduced) setTimeout(function(){
+      var r=coupon.getBoundingClientRect();
+      spawn(34,r.left+r.width/2,r.top+r.height/2,6,1);
+    },220);
+  }
+  coupon.addEventListener("click",stampIt);
+
+  /* ——— the candle ——— */
+  var cake=document.getElementById("cake"), wishhint=document.getElementById("wishhint");
+  function blowOut(){
+    if(cake.classList.contains("out")) return;
+    cake.classList.add("out");
+    wishhint.classList.remove("tapme");
+    wishhint.textContent="Did you make one?";
+    setTimeout(function(){ rain(2600); },500);
+    setTimeout(function(){ show(i+1); },2600);
+  }
+  cake.addEventListener("click",blowOut);
+  cake.addEventListener("touchstart",blowOut,{passive:true});
+
+  /* ——— watch it again ——— */
+  document.getElementById("replayBtn").addEventListener("click",function(){
+    if(busy) return;
+    busy=true;
+    var last=scenes[i];
+    last.classList.remove("vis");
+    setTimeout(function(){
+      scenes.forEach(function(s){ s.classList.remove("live","vis"); s.scrollTop=0; });
+      [].slice.call(document.querySelectorAll(".line,.frame,.ps")).forEach(function(el){
+        el.classList.remove("in");
+      });
+      [].slice.call(document.querySelectorAll(".go")).forEach(function(b){ b.classList.remove("ready"); });
+      dodges=0;
+      noBtn.className="pick"; noBtn.style.left=""; noBtn.style.top=""; noBtn.style.transform="";
+      yesBtn.classList.remove("sole");
+      hint.textContent="Go on. Pick one.";
+      giftEl.classList.remove("opened");
+      cake.classList.remove("out");
+      coupon.classList.remove("stamped");
+      couponhint.classList.add("tapme"); couponhint.textContent="Tap it";
+      wishhint.classList.add("tapme"); wishhint.textContent="Tap the candle";
+      i=0; applyLight(0);
+      scenes[0].classList.add("live");
+      void scenes[0].offsetWidth;
+      scenes[0].classList.add("vis");
+      scenes[0].querySelector(".go").classList.add("ready");
+      busy=false;
+    },900);
   });
 
   /* ——— music ——— */
